@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>لوحة متابعة موسمية — عرض تجريبي</title>
+<style>
+  :root{--ink:#1b2430;--muted:#6b7785;--line:#e6eaef;--bg:#f4f6f8;--c1:#1f6f5c;--c2:#2b4c7e;--c3:#c9772b;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;line-height:1.6}
+  header{background:#fff;border-bottom:1px solid var(--line);padding:22px 26px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  header h1{margin:0;font-size:25px}
+  header p{margin:4px 0 0;color:var(--muted);font-size:14.5px}
+  .badge{background:#eef4f1;color:var(--c1);border:1px solid #d6e5de;border-radius:999px;padding:5px 14px;font-size:13.5px;white-space:nowrap}
+  main{max-width:1060px;margin:0 auto;padding:22px 18px 40px}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+  .filters button{font-family:inherit;font-size:14.5px;background:#fff;border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:7px 16px;cursor:pointer}
+  .filters button.on{background:var(--c2);border-color:var(--c2);color:#fff}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:16px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+  .kpi .lbl{font-size:13.5px;color:var(--muted)}
+  .kpi .val{font-size:26px;font-weight:700;margin-top:2px}
+  .kpi .sub{font-size:12.5px;color:var(--muted)}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 18px 8px;margin-bottom:14px}
+  .card h2{margin:0 0 6px;font-size:17px;font-weight:700}
+  .card .hint{margin:0 0 4px;font-size:13px;color:var(--muted)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:760px){.grid2{grid-template-columns:1fr}}
+  svg{display:block;width:100%;height:auto}
+  .lg{display:flex;gap:20px;font-size:13px;color:var(--ink);margin:2px 0 6px}
+  .lg span{display:inline-flex;align-items:center;gap:7px}
+  .lg i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  footer{max-width:1060px;margin:0 auto;padding:0 18px 30px;color:#9aa5b1;font-size:12.5px}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>لوحة متابعة موسمية</h1>
+    <p>كميات مستلمة ومعبأة ومرفوضة، أسبوعاً بأسبوع، مع فلتر للموقع</p>
+  </div>
+  <div class="badge">بيانات تجريبية للعرض</div>
+</header>
+
+<main>
+  <div class="filters" id="filters"></div>
+  <section class="kpis" id="kpis"></section>
+
+  <section class="card">
+    <h2>المستلم مقابل المعبأ أسبوعياً</h2>
+    <p class="hint">بالطن · المحور الأفقي أسابيع الموسم من 1 إلى 24</p>
+    <div class="lg"><span><i style="background:var(--c2)"></i>المستلم</span><span><i style="background:var(--c1)"></i>المعبأ</span></div>
+    <div id="c1"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="card">
+      <h2>المعبأ حسب الصنف</h2>
+      <p class="hint">إجمالي الموسم بالطن</p>
+      <div id="c2"></div>
+    </section>
+    <section class="card">
+      <h2>نسبة المرفوض أسبوعياً</h2>
+      <p class="hint">من إجمالي المستلم في نفس الأسبوع</p>
+      <div id="c3"></div>
+    </section>
+  </div>
+</main>
+<footer>بيانات تجريبية مُولّدة للعرض فقط. لا تحتوي على أي بيانات أو أسماء حقيقية.</footer>
+
+<script>
+const DATA = [{"w":0,"s":0,"v":0,"rec":1900,"pack":1684,"rej":180,"brix":15.8},{"w":0,"s":0,"v":1,"rec":1570,"pack":1408,"rej":150,"brix":15.6},{"w":0,"s":0,"v":2,"rec":1270,"pack":1122,"rej":140,"brix":14.0},{"w":0,"s":0,"v":3,"rec":660,"pack":570,"rej":80,"brix":12.5},{"w":0,"s":1,"v":0,"rec":1910,"pack":1642,"rej":240,"brix":16.5},{"w":0,"s":1,"v":1,"rec":920,"pack":858,"rej":50,"brix":13.5},{"w":0,"s":1,"v":2,"rec":710,"pack":656,"rej":50,"brix":14.7},{"w":0,"s":1,"v":3,"rec":640,"pack":552,"rej":80,"brix":15.0},{"w":0,"s":2,"v":0,"rec":1080,"pack":957,"rej":110,"brix":14.9},{"w":0,"s":2,"v":1,"rec":1130,"pack":960,"rej":150,"brix":16.5},{"w":0,"s":2,"v":2,"rec":570,"pack":525,"rej":40,"brix":13.0},{"w":0,"s":2,"v":3,"rec":560,"pack":500,"rej":50,"brix":13.9},{"w":1,"s":0,"v":0,"rec":2980,"pack":2615,"rej":350,"brix":14.6},{"w":1,"s":0,"v":1,"rec":2330,"pack":2084,"rej":200,"brix":15.0},{"w":1,"s":0,"v":2,"rec":1020,"pack":903,"rej":100,"brix":13.9},{"w":1,"s":0,"v":3,"rec":770,"pack":695,"rej":60,"brix":15.5},{"w":1,"s":1,"v":0,"rec":1320,"pack":1221,"rej":90,"brix":13.9},{"w":1,"s":1,"v":1,"rec":1650,"pack":1518,"rej":110,"brix":15.3},{"w":1,"s":1,"v":2,"rec":840,"pack":744,"rej":90,"brix":15.5},{"w":1,"s":1,"v":3,"rec":600,"pack":545,"rej":50,"brix":13.4},{"w":1,"s":2,"v":0,"rec":1650,"pack":1444,"rej":190,"brix":17.8},{"w":1,"s":2,"v":1,"rec":840,"pack":755,"rej":70,"brix":16.2},{"w":1,"s":2,"v":2,"rec":570,"pack":495,"rej":70,"brix":13.8},{"w":1,"s":2,"v":3,"rec":670,"pack":614,"rej":50,"brix":12.6},{"w":2,"s":0,"v":0,"rec":2040,"pack":1822,"rej":200,"brix":16.4},{"w":2,"s":0,"v":1,"rec":2020,"pack":1811,"rej":170,"brix":15.4},{"w":2,"s":0,"v":2,"rec":1720,"pack":1497,"rej":210,"brix":13.4},{"w":2,"s":0,"v":3,"rec":1550,"pack":1356,"rej":180,"brix":13.1},{"w":2,"s":1,"v":0,"rec":2370,"pack":2051,"rej":300,"brix":18.1},{"w":2,"s":1,"v":1,"rec":2040,"pack":1817,"rej":200,"brix":13.7},{"w":2,"s":1,"v":2,"rec":880,"pack":762,"rej":110,"brix":15.8},{"w":2,"s":1,"v":3,"rec":790,"pack":689,"rej":90,"brix":13.5},{"w":2,"s":2,"v":0,"rec":1200,"pack":1063,"rej":130,"brix":14.7},{"w":2,"s":2,"v":1,"rec":1250,"pack":1082,"rej":150,"brix":14.5},{"w":2,"s":2,"v":2,"rec":1140,"pack":1054,"rej":80,"brix":13.9},{"w":2,"s":2,"v":3,"rec":660,"pack":615,"rej":40,"brix":13.9},{"w":3,"s":0,"v":0,"rec":3340,"pack":3105,"rej":200,"brix":17.8},{"w":3,"s":0,"v":1,"rec":3330,"pack":2939,"rej":340,"brix":15.9},{"w":3,"s":0,"v":2,"rec":1490,"pack":1402,"rej":80,"brix":16.7},{"w":3,"s":0,"v":3,"rec":1620,"pack":1401,"rej":210,"brix":15.0},{"w":3,"s":1,"v":0,"rec":2370,"pack":2087,"rej":260,"brix":18.3},{"w":3,"s":1,"v":1,"rec":1410,"pack":1257,"rej":130,"brix":17.3},{"w":3,"s":1,"v":2,"rec":1650,"pack":1442,"rej":180,"brix":16.7},{"w":3,"s":1,"v":3,"rec":980,"pack":862,"rej":100,"brix":16.0},{"w":3,"s":2,"v":0,"rec":1670,"pack":1450,"rej":190,"brix":16.3},{"w":3,"s":2,"v":1,"rec":1520,"pack":1379,"rej":120,"brix":16.0},{"w":3,"s":2,"v":2,"rec":780,"pack":684,"rej":80,"brix":16.6},{"w":3,"s":2,"v":3,"rec":900,"pack":816,"rej":70,"brix":14.8},{"w":4,"s":0,"v":0,"rec":3520,"pack":3088,"rej":410,"brix":17.2},{"w":4,"s":0,"v":1,"rec":2060,"pack":1835,"rej":200,"brix":14.3},{"w":4,"s":0,"v":2,"rec":2470,"pack":2215,"rej":220,"brix":16.7},{"w":4,"s":0,"v":3,"rec":1390,"pack":1307,"rej":70,"brix":15.2},{"w":4,"s":1,"v":0,"rec":2230,"pack":2049,"rej":140,"brix":16.7},{"w":4,"s":1,"v":1,"rec":2110,"pack":1829,"rej":260,"brix":16.3},{"w":4,"s":1,"v":2,"rec":1330,"pack":1197,"rej":110,"brix":16.7},{"w":4,"s":1,"v":3,"rec":1530,"pack":1389,"rej":120,"brix":13.6},{"w":4,"s":2,"v":0,"rec":1550,"pack":1383,"rej":140,"brix":17.6},{"w":4,"s":2,"v":1,"rec":1820,"pack":1573,"rej":230,"brix":14.0},{"w":4,"s":2,"v":2,"rec":1170,"pack":1080,"rej":80,"brix":14.5},{"w":4,"s":2,"v":3,"rec":980,"pack":880,"rej":90,"brix":15.9},{"w":5,"s":0,"v":0,"rec":5310,"pack":4818,"rej":460,"brix":13.7},{"w":5,"s":0,"v":1,"rec":4020,"pack":3747,"rej":210,"brix":15.8},{"w":5,"s":0,"v":2,"rec":2160,"pack":1909,"rej":240,"brix":13.3},{"w":5,"s":0,"v":3,"rec":1780,"pack":1659,"rej":90,"brix":13.3},{"w":5,"s":1,"v":0,"rec":2370,"pack":2206,"rej":130,"brix":15.7},{"w":5,"s":1,"v":1,"rec":2650,"pack":2335,"rej":270,"brix":17.6},{"w":5,"s":1,"v":2,"rec":2050,"pack":1885,"rej":140,"brix":13.5},{"w":5,"s":1,"v":3,"rec":960,"pack":865,"rej":80,"brix":13.0},{"w":5,"s":2,"v":0,"rec":1920,"pack":1740,"rej":150,"brix":16.1},{"w":5,"s":2,"v":1,"rec":1920,"pack":1689,"rej":210,"brix":16.8},{"w":5,"s":2,"v":2,"rec":1690,"pack":1558,"rej":100,"brix":15.9},{"w":5,"s":2,"v":3,"rec":780,"pack":699,"rej":70,"brix":16.2},{"w":6,"s":0,"v":0,"rec":4100,"pack":3635,"rej":390,"brix":17.4},{"w":6,"s":0,"v":1,"rec":4540,"pack":4073,"rej":400,"brix":14.1},{"w":6,"s":0,"v":2,"rec":3040,"pack":2646,"rej":350,"brix":15.8},{"w":6,"s":0,"v":3,"rec":1640,"pack":1408,"rej":200,"brix":16.5},{"w":6,"s":1,"v":0,"rec":3410,"pack":2987,"rej":390,"brix":17.9},{"w":6,"s":1,"v":1,"rec":3260,"pack":2990,"rej":250,"brix":15.2},{"w":6,"s":1,"v":2,"rec":2060,"pack":1805,"rej":230,"brix":12.8},{"w":6,"s":1,"v":3,"rec":1790,"pack":1660,"rej":100,"brix":13.0},{"w":6,"s":2,"v":0,"rec":2190,"pack":1924,"rej":250,"brix":14.3},{"w":6,"s":2,"v":1,"rec":1980,"pack":1735,"rej":210,"brix":16.4},{"w":6,"s":2,"v":2,"rec":1880,"pack":1674,"rej":170,"brix":13.1},{"w":6,"s":2,"v":3,"rec":910,"pack":821,"rej":80,"brix":15.4},{"w":7,"s":0,"v":0,"rec":5130,"pack":4569,"rej":470,"brix":16.2},{"w":7,"s":0,"v":1,"rec":3330,"pack":3001,"rej":270,"brix":17.3},{"w":7,"s":0,"v":2,"rec":2320,"pack":2005,"rej":270,"brix":15.0},{"w":7,"s":0,"v":3,"rec":2220,"pack":2041,"rej":150,"brix":14.4},{"w":7,"s":1,"v":0,"rec":3780,"pack":3506,"rej":200,"brix":16.0},{"w":7,"s":1,"v":1,"rec":2660,"pack":2324,"rej":300,"brix":15.5},{"w":7,"s":1,"v":2,"rec":2380,"pack":2219,"rej":130,"brix":14.5},{"w":7,"s":1,"v":3,"rec":2050,"pack":1781,"rej":250,"brix":14.3},{"w":7,"s":2,"v":0,"rec":1990,"pack":1786,"rej":170,"brix":17.9},{"w":7,"s":2,"v":1,"rec":2050,"pack":1884,"rej":150,"brix":16.0},{"w":7,"s":2,"v":2,"rec":1970,"pack":1817,"rej":120,"brix":12.8},{"w":7,"s":2,"v":3,"rec":950,"pack":875,"rej":60,"brix":13.7},{"w":8,"s":0,"v":0,"rec":4460,"pack":3991,"rej":440,"brix":17.1},{"w":8,"s":0,"v":1,"rec":3000,"pack":2704,"rej":270,"brix":14.1},{"w":8,"s":0,"v":2,"rec":3000,"pack":2718,"rej":250,"brix":14.5},{"w":8,"s":0,"v":3,"rec":2250,"pack":2092,"rej":140,"brix":15.0},{"w":8,"s":1,"v":0,"rec":3990,"pack":3549,"rej":370,"brix":16.5},{"w":8,"s":1,"v":1,"rec":3600,"pack":3292,"rej":250,"brix":16.9},{"w":8,"s":1,"v":2,"rec":2760,"pack":2523,"rej":210,"brix":16.7},{"w":8,"s":1,"v":3,"rec":1360,"pack":1155,"rej":180,"brix":12.8},{"w":8,"s":2,"v":0,"rec":2260,"pack":2000,"rej":240,"brix":14.1},{"w":8,"s":2,"v":1,"rec":2600,"pack":2336,"rej":220,"brix":13.8},{"w":8,"s":2,"v":2,"rec":1520,"pack":1352,"rej":160,"brix":13.6},{"w":8,"s":2,"v":3,"rec":1350,"pack":1154,"rej":170,"brix":12.8},{"w":9,"s":0,"v":0,"rec":4980,"pack":4368,"rej":550,"brix":16.8},{"w":9,"s":0,"v":1,"rec":3200,"pack":2999,"rej":180,"brix":13.4},{"w":9,"s":0,"v":2,"rec":3070,"pack":2748,"rej":280,"brix":13.3},{"w":9,"s":0,"v":3,"rec":1790,"pack":1638,"rej":120,"brix":16.5},{"w":9,"s":1,"v":0,"rec":4710,"pack":4412,"rej":270,"brix":18.1},{"w":9,"s":1,"v":1,"rec":2910,"pack":2561,"rej":320,"brix":15.3},{"w":9,"s":1,"v":2,"rec":2250,"pack":2028,"rej":190,"brix":12.7},{"w":9,"s":1,"v":3,"rec":1880,"pack":1645,"rej":220,"brix":14.2},{"w":9,"s":2,"v":0,"rec":3140,"pack":2855,"rej":260,"brix":14.4},{"w":9,"s":2,"v":1,"rec":2200,"pack":2050,"rej":110,"brix":16.9},{"w":9,"s":2,"v":2,"rec":1850,"pack":1603,"rej":220,"brix":14.5},{"w":9,"s":2,"v":3,"rec":1300,"pack":1154,"rej":120,"brix":15.7},{"w":10,"s":0,"v":0,"rec":4160,"pack":3583,"rej":510,"brix":17.3},{"w":10,"s":0,"v":1,"rec":4690,"pack":4213,"rej":390,"brix":17.2},{"w":10,"s":0,"v":2,"rec":3300,"pack":2876,"rej":370,"brix":14.5},{"w":10,"s":0,"v":3,"rec":2510,"pack":2345,"rej":140,"brix":14.3},{"w":10,"s":1,"v":0,"rec":2550,"pack":2313,"rej":200,"brix":16.6},{"w":10,"s":1,"v":1,"rec":2450,"pack":2103,"rej":310,"brix":14.8},{"w":10,"s":1,"v":2,"rec":2430,"pack":2168,"rej":230,"brix":14.4},{"w":10,"s":1,"v":3,"rec":2170,"pack":1916,"rej":220,"brix":15.5},{"w":10,"s":2,"v":0,"rec":3500,"pack":3270,"rej":180,"brix":17.1},{"w":10,"s":2,"v":1,"rec":1830,"pack":1669,"rej":150,"brix":14.1},{"w":10,"s":2,"v":2,"rec":1490,"pack":1387,"rej":90,"brix":16.7},{"w":10,"s":2,"v":3,"rec":1250,"pack":1116,"rej":110,"brix":14.7},{"w":11,"s":0,"v":0,"rec":6190,"pack":5454,"rej":630,"brix":14.0},{"w":11,"s":0,"v":1,"rec":4010,"pack":3547,"rej":440,"brix":17.5},{"w":11,"s":0,"v":2,"rec":2230,"pack":2013,"rej":200,"brix":14.9},{"w":11,"s":0,"v":3,"rec":2270,"pack":2106,"rej":120,"brix":14.1},{"w":11,"s":1,"v":0,"rec":3600,"pack":3212,"rej":350,"brix":14.9},{"w":11,"s":1,"v":1,"rec":3110,"pack":2791,"rej":290,"brix":16.5},{"w":11,"s":1,"v":2,"rec":1860,"pack":1744,"rej":100,"brix":12.9},{"w":11,"s":1,"v":3,"rec":1250,"pack":1096,"rej":140,"brix":16.1},{"w":11,"s":2,"v":0,"rec":3000,"pack":2781,"rej":160,"brix":18.1},{"w":11,"s":2,"v":1,"rec":1520,"pack":1313,"rej":190,"brix":15.4},{"w":11,"s":2,"v":2,"rec":2020,"pack":1854,"rej":140,"brix":16.8},{"w":11,"s":2,"v":3,"rec":1330,"pack":1184,"rej":120,"brix":15.8},{"w":12,"s":0,"v":0,"rec":4730,"pack":4382,"rej":280,"brix":15.8},{"w":12,"s":0,"v":1,"rec":2900,"pack":2703,"rej":160,"brix":13.8},{"w":12,"s":0,"v":2,"rec":2570,"pack":2270,"rej":270,"brix":13.8},{"w":12,"s":0,"v":3,"rec":2100,"pack":1885,"rej":180,"brix":14.5},{"w":12,"s":1,"v":0,"rec":4370,"pack":3750,"rej":550,"brix":14.7},{"w":12,"s":1,"v":1,"rec":2020,"pack":1736,"rej":250,"brix":16.1},{"w":12,"s":1,"v":2,"rec":1820,"pack":1662,"rej":130,"brix":15.2},{"w":12,"s":1,"v":3,"rec":1590,"pack":1404,"rej":160,"brix":13.1},{"w":12,"s":2,"v":0,"rec":2060,"pack":1761,"rej":260,"brix":17.8},{"w":12,"s":2,"v":1,"rec":1390,"pack":1297,"rej":80,"brix":15.2},{"w":12,"s":2,"v":2,"rec":1580,"pack":1469,"rej":90,"brix":13.0},{"w":12,"s":2,"v":3,"rec":820,"pack":719,"rej":90,"brix":15.0},{"w":13,"s":0,"v":0,"rec":3760,"pack":3399,"rej":330,"brix":15.2},{"w":13,"s":0,"v":1,"rec":3770,"pack":3307,"rej":440,"brix":13.8},{"w":13,"s":0,"v":2,"rec":2920,"pack":2582,"rej":290,"brix":13.6},{"w":13,"s":0,"v":3,"rec":1750,"pack":1600,"rej":120,"brix":13.9},{"w":13,"s":1,"v":0,"rec":3360,"pack":2897,"rej":430,"brix":16.2},{"w":13,"s":1,"v":1,"rec":2830,"pack":2448,"rej":350,"brix":14.9},{"w":13,"s":1,"v":2,"rec":1370,"pack":1202,"rej":160,"brix":13.0},{"w":13,"s":1,"v":3,"rec":1430,"pack":1278,"rej":130,"brix":13.6},{"w":13,"s":2,"v":0,"rec":2630,"pack":2458,"rej":150,"brix":16.7},{"w":13,"s":2,"v":1,"rec":1330,"pack":1209,"rej":100,"brix":16.4},{"w":13,"s":2,"v":2,"rec":1160,"pack":1078,"rej":70,"brix":15.9},{"w":13,"s":2,"v":3,"rec":930,"pack":855,"rej":60,"brix":14.7},{"w":14,"s":0,"v":0,"rec":4610,"pack":3944,"rej":580,"brix":15.7},{"w":14,"s":0,"v":1,"rec":3480,"pack":3186,"rej":260,"brix":15.0},{"w":14,"s":0,"v":2,"rec":2790,"pack":2426,"rej":340,"brix":14.3},{"w":14,"s":0,"v":3,"rec":1510,"pack":1373,"rej":120,"brix":13.9},{"w":14,"s":1,"v":0,"rec":2220,"pack":1972,"rej":210,"brix":16.2},{"w":14,"s":1,"v":1,"rec":2660,"pack":2390,"rej":250,"brix":16.7},{"w":14,"s":1,"v":2,"rec":2040,"pack":1879,"rej":150,"brix":14.9},{"w":14,"s":1,"v":3,"rec":1270,"pack":1125,"rej":120,"brix":15.1},{"w":14,"s":2,"v":0,"rec":2390,"pack":2228,"rej":130,"brix":17.3},{"w":14,"s":2,"v":1,"rec":1190,"pack":1101,"rej":70,"brix":17.3},{"w":14,"s":2,"v":2,"rec":890,"pack":794,"rej":90,"brix":16.0},{"w":14,"s":2,"v":3,"rec":990,"pack":912,"rej":70,"brix":15.6},{"w":15,"s":0,"v":0,"rec":3250,"pack":2855,"rej":360,"brix":15.2},{"w":15,"s":0,"v":1,"rec":3310,"pack":2929,"rej":340,"brix":15.7},{"w":15,"s":0,"v":2,"rec":2190,"pack":1919,"rej":230,"brix":14.5},{"w":15,"s":0,"v":3,"rec":1740,"pack":1529,"rej":180,"brix":15.7},{"w":15,"s":1,"v":0,"rec":2900,"pack":2494,"rej":350,"brix":16.6},{"w":15,"s":1,"v":1,"rec":1950,"pack":1707,"rej":210,"brix":15.1},{"w":15,"s":1,"v":2,"rec":1370,"pack":1268,"rej":80,"brix":17.0},{"w":15,"s":1,"v":3,"rec":1000,"pack":932,"rej":60,"brix":14.1},{"w":15,"s":2,"v":0,"rec":1530,"pack":1321,"rej":200,"brix":15.1},{"w":15,"s":2,"v":1,"rec":1070,"pack":942,"rej":110,"brix":14.0},{"w":15,"s":2,"v":2,"rec":770,"pack":689,"rej":70,"brix":16.7},{"w":15,"s":2,"v":3,"rec":560,"pack":526,"rej":30,"brix":13.2},{"w":16,"s":0,"v":0,"rec":2290,"pack":2008,"rej":250,"brix":14.7},{"w":16,"s":0,"v":1,"rec":1770,"pack":1627,"rej":130,"brix":16.7},{"w":16,"s":0,"v":2,"rec":1450,"pack":1285,"rej":140,"brix":14.8},{"w":16,"s":0,"v":3,"rec":1050,"pack":900,"rej":130,"brix":13.7},{"w":16,"s":1,"v":0,"rec":2120,"pack":1824,"rej":270,"brix":14.6},{"w":16,"s":1,"v":1,"rec":1180,"pack":1010,"rej":150,"brix":15.0},{"w":16,"s":1,"v":2,"rec":1260,"pack":1139,"rej":110,"brix":17.0},{"w":16,"s":1,"v":3,"rec":1020,"pack":945,"rej":70,"brix":14.3},{"w":16,"s":2,"v":0,"rec":1390,"pack":1208,"rej":160,"brix":16.5},{"w":16,"s":2,"v":1,"rec":950,"pack":881,"rej":60,"brix":14.4},{"w":16,"s":2,"v":2,"rec":1120,"pack":1004,"rej":100,"brix":17.1},{"w":16,"s":2,"v":3,"rec":580,"pack":526,"rej":50,"brix":15.6},{"w":17,"s":0,"v":0,"rec":1600,"pack":1382,"rej":190,"brix":17.5},{"w":17,"s":0,"v":1,"rec":1370,"pack":1248,"rej":100,"brix":13.6},{"w":17,"s":0,"v":2,"rec":1380,"pack":1233,"rej":120,"brix":15.3},{"w":17,"s":0,"v":3,"rec":1280,"pack":1158,"rej":100,"brix":14.1},{"w":17,"s":1,"v":0,"rec":2200,"pack":2032,"rej":130,"brix":14.6},{"w":17,"s":1,"v":1,"rec":1430,"pack":1289,"rej":130,"brix":17.0},{"w":17,"s":1,"v":2,"rec":920,"pack":844,"rej":70,"brix":14.0},{"w":17,"s":1,"v":3,"rec":770,"pack":682,"rej":80,"brix":15.2},{"w":17,"s":2,"v":0,"rec":960,"pack":869,"rej":80,"brix":18.2},{"w":17,"s":2,"v":1,"rec":1230,"pack":1094,"rej":130,"brix":14.9},{"w":17,"s":2,"v":2,"rec":870,"pack":798,"rej":60,"brix":14.7},{"w":17,"s":2,"v":3,"rec":400,"pack":343,"rej":50,"brix":13.2},{"w":18,"s":0,"v":0,"rec":2100,"pack":1928,"rej":150,"brix":16.2},{"w":18,"s":0,"v":1,"rec":1370,"pack":1245,"rej":110,"brix":16.3},{"w":18,"s":0,"v":2,"rec":1000,"pack":914,"rej":70,"brix":14.1},{"w":18,"s":0,"v":3,"rec":1130,"pack":1002,"rej":110,"brix":13.7},{"w":18,"s":1,"v":0,"rec":1770,"pack":1657,"rej":100,"brix":14.0},{"w":18,"s":1,"v":1,"rec":1310,"pack":1160,"rej":140,"brix":15.1},{"w":18,"s":1,"v":2,"rec":1070,"pack":963,"rej":100,"brix":13.7},{"w":18,"s":1,"v":3,"rec":520,"pack":484,"rej":30,"brix":12.6},{"w":18,"s":2,"v":0,"rec":1360,"pack":1233,"rej":110,"brix":16.7},{"w":18,"s":2,"v":1,"rec":1010,"pack":879,"rej":120,"brix":14.7},{"w":18,"s":2,"v":2,"rec":610,"pack":573,"rej":30,"brix":15.8},{"w":18,"s":2,"v":3,"rec":630,"pack":551,"rej":70,"brix":14.9},{"w":19,"s":0,"v":0,"rec":1170,"pack":1068,"rej":90,"brix":16.7},{"w":19,"s":0,"v":1,"rec":1010,"pack":917,"rej":80,"brix":16.8},{"w":19,"s":0,"v":2,"rec":1210,"pack":1081,"rej":120,"brix":16.1},{"w":19,"s":0,"v":3,"rec":950,"pack":850,"rej":90,"brix":14.4},{"w":19,"s":1,"v":0,"rec":980,"pack":861,"rej":100,"brix":16.0},{"w":19,"s":1,"v":1,"rec":1140,"pack":1001,"rej":130,"brix":17.5},{"w":19,"s":1,"v":2,"rec":810,"pack":755,"rej":50,"brix":13.8},{"w":19,"s":1,"v":3,"rec":590,"pack":524,"rej":60,"brix":16.3},{"w":19,"s":2,"v":0,"rec":840,"pack":764,"rej":70,"brix":18.2},{"w":19,"s":2,"v":1,"rec":570,"pack":493,"rej":70,"brix":15.8},{"w":19,"s":2,"v":2,"rec":570,"pack":519,"rej":40,"brix":17.1},{"w":19,"s":2,"v":3,"rec":500,"pack":447,"rej":50,"brix":15.8},{"w":20,"s":0,"v":0,"rec":1300,"pack":1129,"rej":160,"brix":16.3},{"w":20,"s":0,"v":1,"rec":1450,"pack":1341,"rej":90,"brix":13.6},{"w":20,"s":0,"v":2,"rec":640,"pack":587,"rej":40,"brix":16.8},{"w":20,"s":0,"v":3,"rec":740,"pack":669,"rej":60,"brix":15.4},{"w":20,"s":1,"v":0,"rec":1040,"pack":922,"rej":100,"brix":13.7},{"w":20,"s":1,"v":1,"rec":730,"pack":665,"rej":60,"brix":15.0},{"w":20,"s":1,"v":2,"rec":700,"pack":651,"rej":40,"brix":13.8},{"w":20,"s":1,"v":3,"rec":530,"pack":482,"rej":40,"brix":12.4},{"w":20,"s":2,"v":0,"rec":910,"pack":832,"rej":60,"brix":16.4},{"w":20,"s":2,"v":1,"rec":650,"pack":591,"rej":50,"brix":16.4},{"w":20,"s":2,"v":2,"rec":580,"pack":513,"rej":60,"brix":17.1},{"w":20,"s":2,"v":3,"rec":450,"pack":395,"rej":50,"brix":14.1},{"w":21,"s":0,"v":0,"rec":1500,"pack":1301,"rej":180,"brix":16.1},{"w":21,"s":0,"v":1,"rec":1100,"pack":959,"rej":130,"brix":13.5},{"w":21,"s":0,"v":2,"rec":990,"pack":854,"rej":120,"brix":15.3},{"w":21,"s":0,"v":3,"rec":750,"pack":680,"rej":60,"brix":12.6},{"w":21,"s":1,"v":0,"rec":830,"pack":750,"rej":70,"brix":15.5},{"w":21,"s":1,"v":1,"rec":620,"pack":542,"rej":70,"brix":14.3},{"w":21,"s":1,"v":2,"rec":570,"pack":515,"rej":50,"brix":13.0},{"w":21,"s":1,"v":3,"rec":610,"pack":521,"rej":80,"brix":16.0},{"w":21,"s":2,"v":0,"rec":750,"pack":654,"rej":90,"brix":17.1},{"w":21,"s":2,"v":1,"rec":660,"pack":576,"rej":80,"brix":16.8},{"w":21,"s":2,"v":2,"rec":360,"pack":323,"rej":30,"brix":12.7},{"w":21,"s":2,"v":3,"rec":300,"pack":277,"rej":20,"brix":12.5},{"w":22,"s":0,"v":0,"rec":1870,"pack":1630,"rej":220,"brix":15.3},{"w":22,"s":0,"v":1,"rec":1260,"pack":1183,"rej":70,"brix":17.3},{"w":22,"s":0,"v":2,"rec":790,"pack":705,"rej":70,"brix":17.0},{"w":22,"s":0,"v":3,"rec":660,"pack":614,"rej":40,"brix":16.2},{"w":22,"s":1,"v":0,"rec":1400,"pack":1285,"rej":90,"brix":15.3},{"w":22,"s":1,"v":1,"rec":880,"pack":804,"rej":60,"brix":17.8},{"w":22,"s":1,"v":2,"rec":550,"pack":486,"rej":60,"brix":16.6},{"w":22,"s":1,"v":3,"rec":360,"pack":334,"rej":20,"brix":13.6},{"w":22,"s":2,"v":0,"rec":1030,"pack":894,"rej":120,"brix":14.2},{"w":22,"s":2,"v":1,"rec":740,"pack":641,"rej":90,"brix":13.6},{"w":22,"s":2,"v":2,"rec":410,"pack":374,"rej":30,"brix":13.5},{"w":22,"s":2,"v":3,"rec":300,"pack":276,"rej":20,"brix":15.7},{"w":23,"s":0,"v":0,"rec":1540,"pack":1352,"rej":160,"brix":16.4},{"w":23,"s":0,"v":1,"rec":1110,"pack":1009,"rej":80,"brix":16.3},{"w":23,"s":0,"v":2,"rec":860,"pack":765,"rej":90,"brix":17.0},{"w":23,"s":0,"v":3,"rec":720,"pack":641,"rej":70,"brix":12.5},{"w":23,"s":1,"v":0,"rec":1330,"pack":1218,"rej":100,"brix":17.4},{"w":23,"s":1,"v":1,"rec":750,"pack":688,"rej":50,"brix":14.3},{"w":23,"s":1,"v":2,"rec":650,"pack":585,"rej":60,"brix":16.6},{"w":23,"s":1,"v":3,"rec":740,"pack":691,"rej":40,"brix":15.5},{"w":23,"s":2,"v":0,"rec":850,"pack":729,"rej":110,"brix":14.4},{"w":23,"s":2,"v":1,"rec":760,"pack":672,"rej":80,"brix":16.2},{"w":23,"s":2,"v":2,"rec":650,"pack":582,"rej":60,"brix":16.4},{"w":23,"s":2,"v":3,"rec":460,"pack":411,"rej":40,"brix":13.0}];
+const SITES = ["موقع أ","موقع ب","موقع ج"];
+const VARIETIES = ["صنف أ","صنف ب","صنف ج","صنف د"];
+const WEEKS = 24;
+const INK = "#1b2430", MUTED = "#6b7785", GRID = "#e6eaef", C1 = "#1f6f5c", C2 = "#2b4c7e", C3 = "#c9772b";
+let site = -1;
+
+const fmt = n => n.toLocaleString("en-US", {maximumFractionDigits: 0});
+
+function frame(w, h){
+  return {w:w, h:h, x0:16, x1:w-70, y0:14, y1:h-36};
+}
+function yScale(f, max){ return v => f.y0 + (1 - v/max) * (f.y1 - f.y0); }
+function xScale(f, n, i){ return f.x1 - i * (f.x1 - f.x0) / (n - 1); }
+
+function grid(f, max, step, unit){
+  let out = "", v = 0;
+  while (v <= max + 1e-9){
+    const y = yScale(f, max)(v).toFixed(1);
+    out += `<line x1="${f.x0}" y1="${y}" x2="${f.x1}" y2="${y}" stroke="${GRID}"/>`;
+    out += `<text x="${f.x1+10}" y="${(+y+5).toFixed(1)}" font-size="12" fill="${MUTED}" text-anchor="start">${fmt(v)}</text>`;
+    v += step;
+  }
+  out += `<line x1="${f.x1}" y1="${f.y0}" x2="${f.x1}" y2="${f.y1}" stroke="#c3ccd6"/>`;
+  return out;
+}
+
+function svg(w, h, body){
+  return `<svg viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">${body}</svg>`;
+}
+
+function lineChart(el, labels, series, max, step, unit){
+  const w = 760, h = 300, f = frame(w, h), y = yScale(f, max);
+  let s = grid(f, max, step, unit);
+  labels.forEach((lab, i) => {
+    if (i % 3 === 0 || i === labels.length - 1)
+      s += `<text x="${xScale(f, labels.length, i).toFixed(1)}" y="${f.y1+22}" font-size="12" fill="${MUTED}" text-anchor="middle">${lab}</text>`;
+  });
+  series.forEach(ser => {
+    const pts = ser.values.map((v, i) => `${xScale(f, labels.length, i).toFixed(1)},${y(v).toFixed(1)}`).join(" ");
+    s += `<polyline points="${pts}" fill="none" stroke="${ser.color}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`;
+  });
+  el.innerHTML = svg(w, h, s);
+}
+
+function barChart(el, labels, values, color, unit){
+  const w = 420, h = 300, f = frame(w, h);
+  const max = Math.ceil(Math.max.apply(null, values) / 50) * 50;
+  const y = yScale(f, max);
+  let s = grid(f, max, max/4, unit);
+  const band = (f.x1 - f.x0) / labels.length, bw = Math.min(64, band * 0.5);
+  labels.forEach((lab, i) => {
+    const cx = f.x1 - band * (i + 0.5), top = y(values[i]);
+    s += `<rect x="${(cx-bw/2).toFixed(1)}" y="${top.toFixed(1)}" width="${bw.toFixed(1)}" height="${(f.y1-top).toFixed(1)}" rx="5" fill="${color}"/>`;
+    s += `<text x="${cx.toFixed(1)}" y="${(top-8).toFixed(1)}" font-size="13" font-weight="700" fill="${INK}" text-anchor="middle">${fmt(values[i])}</text>`;
+    s += `<text x="${cx.toFixed(1)}" y="${f.y1+22}" font-size="12.5" fill="${MUTED}" text-anchor="middle">${lab}</text>`;
+  });
+  el.innerHTML = svg(w, h, s);
+}
+
+function sum(list, key){ return list.reduce((a, r) => a + r[key], 0); }
+
+function render(){
+  const rows = DATA.filter(r => site < 0 || r.s === site);
+  const rec = sum(rows, "rec"), pack = sum(rows, "pack"), rej = sum(rows, "rej");
+
+  document.getElementById("kpis").innerHTML = [
+    ["المستلم", fmt(rec/1000) + " طن", "على مدار 24 أسبوعاً"],
+    ["المعبأ", fmt(pack/1000) + " طن", "نسبة تعبئة " + (pack/rec*100).toFixed(1) + "%"],
+    ["المرفوض", fmt(rej/1000) + " طن", (rej/rec*100).toFixed(1) + "% من المستلم"],
+    ["متوسط البريكس", (sum(rows,"brix")/rows.length).toFixed(1), "درجة"]
+  ].map(k => `<div class="kpi"><div class="lbl">${k[0]}</div><div class="val">${k[1]}</div><div class="sub">${k[2]}</div></div>`).join("");
+
+  const weekLabels = Array.from({length: WEEKS}, (_, i) => String(i + 1));
+  const recW = [], packW = [], rejPct = [];
+  for (let w = 0; w < WEEKS; w++){
+    const wr = rows.filter(r => r.w === w);
+    const a = sum(wr, "rec"), b = sum(wr, "pack"), c = sum(wr, "rej");
+    recW.push(a/1000); packW.push(b/1000); rejPct.push(a ? c/a*100 : 0);
+  }
+  lineChart(document.getElementById("c1"), weekLabels,
+    [{values: recW, color: C2}, {values: packW, color: C1}],
+    Math.ceil(Math.max.apply(null, recW) / 10) * 10, 10, "طن");
+
+  barChart(document.getElementById("c2"), VARIETIES,
+    VARIETIES.map((_, v) => sum(rows.filter(r => r.v === v), "pack")/1000), C1, "طن");
+
+  lineChart(document.getElementById("c3"), weekLabels, [{values: rejPct, color: C3}], 20, 5, "%");
+}
+
+document.getElementById("filters").innerHTML =
+  ["الكل"].concat(SITES).map((label, i) =>
+    `<button data-i="${i-1}" class="${i-1 === site ? "on" : ""}">${label}</button>`).join("");
+document.getElementById("filters").addEventListener("click", e => {
+  if (e.target.tagName !== "BUTTON") return;
+  site = +e.target.dataset.i;
+  document.querySelectorAll("#filters button").forEach(b => b.classList.toggle("on", +b.dataset.i === site));
+  render();
+});
+render();
+</script>
+</body>
+</html>
