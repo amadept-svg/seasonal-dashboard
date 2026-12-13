@@ -4,7 +4,7 @@
 
 نموذج من شغلي: بيانات موسم موزّعة على مواقع وأصناف، بتتحوّل للوحة واحدة تقدر تفلتر فيها وتاخد منها قرار.
 
-[![نظرة عامة على الموسم](chart-seasonal-overview.png)](index.html)
+[![نظرة عامة على الموسم](chart-seasonal-overview.svg)](index.html)
 
 ## المشكلة
 
@@ -31,7 +31,7 @@
 | --- | --- |
 | `index.html` | اللوحة كاملة، تفتح في المتصفح مباشرة |
 | `seasonal_weekly.csv` | البيانات الخام: 288 صفاً |
-| `chart-seasonal-overview.png` | صورة الرسم العام |
+| `chart-seasonal-overview.svg` | صورة الرسم العام |
 
 ## التشغيل
 
